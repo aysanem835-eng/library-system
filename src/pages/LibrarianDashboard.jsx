@@ -38,6 +38,16 @@ import {
   ChevronDown
 } from 'lucide-react';
 
+const SCHOOL_CLASSES = [
+  '5-A', '5-B', '5-C',
+  '6-A', '6-B', '6-C',
+  '7-A', '7-B', '7-C',
+  '8-A', '8-B', '8-C',
+  '9-A', '9-B', '9-C',
+  '10-A', '10-B', '10-C',
+  '11-A', '11-B', '11-C',
+];
+
 export default function LibrarianDashboard() {
   const { userData } = useAuth();
   const [activeTab, setActiveTab] = useState('issue'); // 'issue', 'catalog', 'debtors', 'history'
@@ -720,14 +730,17 @@ export default function LibrarianDashboard() {
                           />
                         </div>
                         <div>
-                          <input
-                            type="text"
+                          <select
                             value={customStudentClass}
                             onChange={(e) => setCustomStudentClass(e.target.value)}
-                            placeholder="Класс (9-A)"
-                            className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+                            className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white"
                             required={useCustomStudent}
-                          />
+                          >
+                            <option value="">Класс</option>
+                            {SCHOOL_CLASSES.map((schoolClass) => (
+                              <option key={schoolClass} value={schoolClass}>{schoolClass}</option>
+                            ))}
+                          </select>
                         </div>
                       </div>
                     )}
